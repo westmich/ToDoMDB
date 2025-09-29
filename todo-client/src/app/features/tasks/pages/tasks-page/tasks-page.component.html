@@ -1,0 +1,51 @@
+<div class="container-fluid py-4 tasks-page">
+  <app-task-toolbar
+    (addTask)="openCreateForm()"
+    (resetDemo)="handleResetDemo()"
+    [loading]="(loading$ | async) ?? false"
+  ></app-task-toolbar>
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-3">
+      <app-task-filters
+        [categories]="categories$ | async"
+        [filters]="filters$ | async"
+        (apply)="handleApplyFilters($event)"
+        (reset)="handleResetFilters()"
+      ></app-task-filters>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <app-task-list
+        [tasks]="tasks$ | async"
+        [selectedTaskId]="selectedTaskId$ | async"
+        [loading]="(loading$ | async) ?? false"
+        [totalCount]="totalCount"
+        (toggleCompletion)="handleToggleCompletion($event)"
+        (editTask)="openEditForm($event)"
+        (deleteTask)="onDelete($event)"
+        (selectTask)="onSelectTask($event)"
+      ></app-task-list>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <app-task-form
+        [categories]="categories$ | async"
+        [task]="taskForForm"
+        [mode]="mode()"
+        (create)="onCreate($event)"
+        (update)="onUpdate($event)"
+        (cancelEdit)="cancelEdit()"
+      ></app-task-form>
+
+      <div class="mt-4">
+        <app-task-detail
+          [task]="taskForForm"
+          (close)="cancelEdit()"
+          (edit)="openEditForm($event)"
+          (delete)="onDelete($event)"
+        ></app-task-detail>
+      </div>
+    </div>
+  </div>
+</div>

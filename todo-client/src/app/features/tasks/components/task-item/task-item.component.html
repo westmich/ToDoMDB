@@ -1,0 +1,51 @@
+<div
+  class="card task-card"
+  [class.border-primary]="selected"
+  [class.opacity-75]="task.isCompleted"
+  (click)="selectTask.emit()"
+>
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <h5 class="card-title mb-1">
+          <input
+            class="form-check-input me-2"
+            type="checkbox"
+            [checked]="task.isCompleted"
+            (change)="onToggle($event)"
+            (click)="$event.stopPropagation()"
+          />
+          <span [class.text-decoration-line-through]="task.isCompleted">{{ task.title }}</span>
+        </h5>
+        <p *ngIf="task.description" class="card-text text-muted small mb-2">{{ task.description }}</p>
+      </div>
+      <div class="text-end">
+        <span *ngIf="task.category" class="badge bg-secondary">{{ task.category?.name }}</span>
+        <span class="badge" [ngClass]="{
+            'bg-success': task.priority === 'Low',
+            'bg-warning text-dark': task.priority === 'Medium',
+            'bg-danger': task.priority === 'High'
+          }">{{ task.priority }}</span>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
+      <span *ngIf="task.dueDate" class="badge bg-light text-dark">
+        Due {{ task.dueDate | date: 'mediumDate' }}
+      </span>
+      <span *ngIf="task.tags?.length" class="small text-muted">Tags:</span>
+      <ng-container *ngFor="let tag of task.tags">
+        <span class="badge bg-info text-dark">{{ tag }}</span>
+      </ng-container>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 mt-3">
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="edit.emit(); $event.stopPropagation();">
+        Edit
+      </button>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="remove.emit(); $event.stopPropagation();">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>

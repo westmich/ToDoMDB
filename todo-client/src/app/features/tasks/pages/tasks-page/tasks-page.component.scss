@@ -1,0 +1,13 @@
+.tasks-page {
+  background-color: #f5f7fb;
+  min-height: 100vh;
+}
+
+@media (max-width: 992px) {
+  app-task-filters,
+  app-task-form,
+  app-task-detail {
+    position: static !important;
+    top: auto !important;
+  }
+}

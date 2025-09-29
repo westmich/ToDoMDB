@@ -1,0 +1,27 @@
+<div class="task-list">
+  <div *ngIf="loading" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <p *ngIf="!loading && (!tasks || tasks.length === 0)" class="text-muted text-center py-4">
+    No tasks match your current filters.
+  </p>
+
+  <div class="d-flex justify-content-between align-items-center mb-3" *ngIf="tasks && tasks.length">
+    <h5 class="mb-0">Tasks ({{ tasks.length }} of {{ totalCount }})</h5>
+  </div>
+
+  <div class="list-group gap-3">
+    <app-task-item
+      *ngFor="let task of tasks; trackBy: trackById"
+      [task]="task"
+      [selected]="selectedTaskId === task.id"
+      (toggleCompletion)="toggleCompletion.emit({ id: task.id, isCompleted: $event })"
+      (edit)="editTask.emit(task)"
+      (remove)="deleteTask.emit(task)"
+      (selectTask)="selectTask.emit(task)"
+    ></app-task-item>
+  </div>
+</div>

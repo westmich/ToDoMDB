@@ -1,0 +1,53 @@
+<form class="filters" (ngSubmit)="submit()">
+  <div class="mb-3">
+    <label class="form-label" for="search">Search</label>
+    <input id="search" type="text" class="form-control" formControlName="search" placeholder="Title or description" />
+  </div>
+
+  <div class="row g-2">
+    <div class="col-6">
+      <label class="form-label" for="status">Status</label>
+      <select id="status" class="form-select" formControlName="status">
+        <option value="all">All</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+      </select>
+    </div>
+    <div class="col-6">
+      <label class="form-label" for="priority">Priority</label>
+      <select id="priority" class="form-select" formControlName="priority">
+        <option value="">All</option>
+        <option *ngFor="let priority of priorities" [value]="priority">{{ priority }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mb-3 mt-3">
+    <label class="form-label" for="category">Category</label>
+    <select id="category" class="form-select" formControlName="taskCategoryId">
+      <option value="">All</option>
+      <option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="tags">Tags</label>
+    <input id="tags" type="text" class="form-control" formControlName="tags" placeholder="Comma separated" />
+  </div>
+
+  <div class="row g-2">
+    <div class="col-6">
+      <label class="form-label" for="dueAfter">Due After</label>
+      <input id="dueAfter" type="date" class="form-control" formControlName="dueAfter" />
+    </div>
+    <div class="col-6">
+      <label class="form-label" for="dueBefore">Due Before</label>
+      <input id="dueBefore" type="date" class="form-control" formControlName="dueBefore" />
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 mt-4">
+    <button type="submit" class="btn btn-primary flex-grow-1">Apply Filters</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="clear()">Clear</button>
+  </div>
+</form>

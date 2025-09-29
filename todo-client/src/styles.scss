@@ -1,0 +1,16 @@
+@use "bootstrap/scss/bootstrap" as *;
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+body {
+	background-color: #f5f7fb;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.btn-primary {
+	background: linear-gradient(135deg, #4f46e5, #7c3aed);
+	border-color: transparent;
+
+	&:hover {
+		background: linear-gradient(135deg, #4338ca, #6d28d9);
+	}
+}

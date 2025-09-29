@@ -1,0 +1,55 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ToDo API (Swagger)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "dotnet build api",
+      "program": "${workspaceFolder}/ToDoApi/bin/Debug/net9.0/ToDoApi.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/ToDoApi",
+      "stopAtEntry": false,
+      "internalConsoleOptions": "neverOpen",
+      "launchBrowser": {
+        "enabled": true,
+        "args": "${auto-detectedUrl}/swagger"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Now listening on: (https?://[^\\s]+)",
+        "uriFormat": "%s/swagger/index.html"
+      }
+    },
+    {
+      "name": "Angular Client",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/todo-client",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start"
+      ],
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Local:\\s+(https?://[^\\s]+)",
+        "uriFormat": "%s"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack (API + Client)",
+      "configurations": [
+        "ToDo API (Swagger)",
+        "Angular Client"
+      ]
+    }
+  ]
+}

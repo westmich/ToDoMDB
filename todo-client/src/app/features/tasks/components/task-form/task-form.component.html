@@ -1,0 +1,53 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="task-form">
+  <div class="mb-3">
+    <label class="form-label" for="title">Title</label>
+    <input id="title" type="text" class="form-control" formControlName="title" placeholder="Task title" />
+    <div *ngIf="form.controls['title'].invalid && form.controls['title'].touched" class="text-danger small mt-1">
+      Title is required and must be under 200 characters.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="description">Description</label>
+    <textarea id="description" class="form-control" rows="3" formControlName="description"></textarea>
+  </div>
+
+  <div class="row g-2">
+    <div class="col-md-4">
+      <label class="form-label" for="dueDate">Due Date</label>
+      <input id="dueDate" type="date" class="form-control" formControlName="dueDate" />
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="priority">Priority</label>
+      <select id="priority" class="form-select" formControlName="priority">
+        <option *ngFor="let priority of priorities" [value]="priority">{{ priority }}</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="category">Category</label>
+      <select id="category" class="form-select" formControlName="taskCategoryId">
+        <option value="">None</option>
+        <option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mb-3 mt-3">
+    <label class="form-label" for="tags">Tags</label>
+    <input id="tags" type="text" class="form-control" formControlName="tags" placeholder="Comma separated" />
+  </div>
+
+  <div class="form-check form-switch mb-3" *ngIf="mode === 'edit'">
+    <input class="form-check-input" type="checkbox" id="isCompleted" formControlName="isCompleted" />
+    <label class="form-check-label" for="isCompleted">Mark as completed</label>
+  </div>
+
+  <div class="d-flex gap-2 mt-4">
+    <button type="submit" class="btn btn-success">
+      {{ mode === 'create' ? 'Add Task' : 'Save Changes' }}
+    </button>
+    <button *ngIf="mode === 'edit'" type="button" class="btn btn-outline-secondary" (click)="triggerCancel()">
+      Cancel
+    </button>
+  </div>
+</form>

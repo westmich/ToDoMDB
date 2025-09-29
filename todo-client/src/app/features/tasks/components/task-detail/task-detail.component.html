@@ -1,0 +1,45 @@
+<aside class="task-detail" *ngIf="task; else emptyState">
+  <div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+      <h4 class="mb-1">{{ task?.title }}</h4>
+      <p class="text-muted mb-0">{{ task?.priority }} priority</p>
+    </div>
+    <button type="button" class="btn-close" aria-label="Close" (click)="close.emit()"></button>
+  </div>
+
+  <div class="mb-3">
+    <strong>Status:</strong>
+    <span [class.text-success]="task?.isCompleted" [class.text-warning]="!task?.isCompleted">
+      {{ task?.isCompleted ? 'Completed' : 'Pending' }}
+    </span>
+  </div>
+
+  <div class="mb-3" *ngIf="task?.dueDate">
+    <strong>Due:</strong> {{ task?.dueDate | date: 'fullDate' }}
+  </div>
+
+  <div class="mb-3" *ngIf="task?.category">
+    <strong>Category:</strong> {{ task?.category?.name }}
+  </div>
+
+  <div class="mb-3" *ngIf="task?.tags?.length">
+    <strong>Tags:</strong>
+    <span class="badge bg-info text-dark me-1" *ngFor="let tag of task?.tags">{{ tag }}</span>
+  </div>
+
+  <div class="mb-3">
+    <strong>Description:</strong>
+    <p class="mb-0">{{ task?.description || 'No description provided.' }}</p>
+  </div>
+
+  <div class="mt-auto d-flex gap-2">
+    <button type="button" class="btn btn-primary" (click)="onEdit()">Edit</button>
+    <button type="button" class="btn btn-outline-danger" (click)="onDelete()">Delete</button>
+  </div>
+</aside>
+
+<ng-template #emptyState>
+  <div class="task-detail empty">
+    <p class="text-muted">Select a task to see details.</p>
+  </div>
+</ng-template>
