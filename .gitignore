@@ -1,0 +1,50 @@
+# Build outputs
+[Dd]ebug/
+[Rr]elease/
+[Bb]uild/
+[Bb]in/
+[Oo]bj/
+**/bin/
+**/obj/
+
+# Compiled binaries
+*.dll
+*.exe
+*.pdb
+*.app
+*.so
+*.dylib
+*.nupkg
+
+# User-specific files
+*.user
+*.suo
+*.userprefs
+*.csproj.user
+*.sln.docstates
+
+# IDE directories
+.vs/
+.idea/
+*.sln.iml
+
+# Logs
+*.log
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Tooling caches
+node_modules/
+**/node_modules/
+/.angular/cache
+
+# Angular build outputs
+/dist/
+/tmp/
+/out-tsc/
+
+# Other
+.env
+.env.*
